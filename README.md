@@ -50,3 +50,18 @@ Style-only findings are fixed in that style's CSS. Structural findings (hierarch
 Each run writes a log folder, `<workspace>/.design-refine/<slug>--<style>/`, with the ledger, before and after screenshots per iteration and a `report.md`. A rerun needs a fresh folder: remove or rename the old one.
 
 It needs Python 3.9 or newer and Playwright for Python with its Chromium browser, which renders the screenshots the critic reviews.
+
+
+# color-design
+
+The `color-design` skill evaluates, proposes and previews colour. It reports how colour **looks and feels** (hierarchy, restraint, perceptual consistency, fit to the brand attributes) and whether it is **accessible** (WCAG 2.2) under separate headings, against the rulebook in `skills/color-design/color-rules.md`. The rules draw on the US Web Design System's "Using color", Material Design 3's colour system, roles and accessibility pages, Evil Martians' "OKLCH in CSS", Agustina Feijóo's colour guide, and the WCAG 2.2 Understanding documents. APCA values are shown for reference only.
+
+Run `/color-design` with a mode:
+
+- `evaluate`: judge a built page or a palette file, then offer fixes and two fix directions rendered for comparison. Colours are never changed before you approve them.
+- `propose`: from brand attributes, audience and brand colours, make two or three directions, each in light and dark, with the reasons and the meaning claims to test with users.
+- `preview`: show colours you already have as swatches and as the same small UI in each theme.
+
+Every proposal and comparison ends with a self-contained HTML page you open from `file://`: the same sample UI in every theme, side by side or one at a time (arrow keys), swatches with hex and OKLCH, and contrast ratios behind a "Show contrast" toggle. Brand colours from print (Pantone, CMYK) must come with their screen value; the skill does not convert them from memory.
+
+The scripts are in `skills/color-design/scripts/`: `palette.py` (convert, scale, build, check, preview; standard library only) and `page_colors.py` (measures a rendered page's colours, contrast and focus indicators; needs Playwright for Python and Chromium). Their tests are in `tests/color_design/`. The skill was written and tested with Opus.
