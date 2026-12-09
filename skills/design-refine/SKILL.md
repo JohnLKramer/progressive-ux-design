@@ -37,16 +37,7 @@ Names used below:
 
 One folder per page and style, `<log>/`, with one `<iter>/` folder per iteration:
 
-| Path | What |
-|---|---|
-| `<log>/ledger.json` | The findings ledger. |
-| `<iter>/before.png`, `<iter>/after.png` | The page before and after this iteration's fix. |
-| `<iter>/ledger-view.json` | The ledger as the review critic sees it, without the fixers' approaches. |
-| `<iter>/critique.json` | The critic's review, as ingested. |
-| `<iter>/snapshot/` | The gates snapshot, used to check and revert the fix. |
-| `<iter>/cross-before.png`, `<iter>/cross-after.png` | The cross style before and after a structural fix. |
-| `<log>/final-before.png`, `<log>/final-after.png` | The first before and the last kept after. |
-| `<log>/report.md` | The final report. |
+Read `references/log-folder.md` when you need to know what a file in the log folder holds (for example when debugging a rerun).
 
 `ledger.py init` refuses to overwrite a ledger. A rerun needs a fresh `<slug>--<style>` folder: if `<log>` already exists, stop, say so, and ask the user to remove the old folder or rename it (for example to `<slug>--<style>.old`).
 
@@ -77,8 +68,8 @@ Run once, before any loop. Any failure stops the run with the output shown.
 1. Validate the page and every style. Each prints nothing and exits 0 when clean:
 
    ```bash
-   python3 -I '<style-switcher-dir>/scripts/validate.py' page '<workspace>/pages/<slug>/index.html'
-   python3 -I '<style-switcher-dir>/scripts/validate.py' style '<workspace>/styles/<style>'
+   python3 -I '<style-switcher-dir>/scripts/validate.py' page '<workspace>/pages/<slug>/index.html' > /tmp/design-refine-validate.log 2>&1; echo "exit=$?"; head -n 40 /tmp/design-refine-validate.log
+   python3 -I '<style-switcher-dir>/scripts/validate.py' style '<workspace>/styles/<style>' > /tmp/design-refine-validate.log 2>&1; echo "exit=$?"; head -n 40 /tmp/design-refine-validate.log
    ```
 
 2. **Render check.** Render the page once in every style, to a scratch directory under the system temp dir, outside `<workspace>` and outside every `<log>`. This runs before anything is created in a log folder, so a missing Playwright never leaves a half-made `<log>` behind. Create the directory, render each style into it, then remove it:

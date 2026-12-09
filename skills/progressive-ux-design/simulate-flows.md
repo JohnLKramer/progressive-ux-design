@@ -6,7 +6,7 @@ You orchestrate. Each run is one persona agent with a clean context, driven step
 
 Flow doc(s) with `level:` and persona docs in template format (convert others first: `convert-existing-doc.md`). A persona with `confidence: low` is fine; say so in the report. Pairing: each persona on each flow unless the user says otherwise.
 
-**Runs per persona (recommend, then confirm):** 3 by default; 5 if the flow is high-stakes (paid conversion, onboarding) or runs disagree. Adaptive: after 3, add 2 more if the quit screens differ by 2+ steps or one run finishes while others quit; stop at 3 if all quit at the same or adjacent step. State the total agent count before launching.
+**Runs per persona (recommend, then confirm):** 3 by default; 5 if the flow is high-stakes (paid conversion, onboarding) or runs disagree. Adaptive: after 3, add 2 more if the quit screens differ by 2+ steps or one run finishes while others quit; stop at 3 if all quit at the same or adjacent step. State the total agent count before launching. **Call ceiling:** total Agent calls = runs x (steps + 8 interview questions), summed over all persona-flow pairs. Estimate steps at 12 per run. If the estimate exceeds 100 calls, ask the user to confirm or to cut personas, flows or runs; stop and ask again if the live count reaches 100.
 
 ## Granularity
 
@@ -19,7 +19,7 @@ Never show the persona: ids, sentiment risk, goal, success criteria, parameters,
 
 ## Persona brief
 
-Build one brief per run. Every step is a fresh agent that holds nothing between calls, so each prompt carries the brief plus the run log. In this order:
+Build one brief per run. Every step is a fresh agent that holds nothing between calls, so each prompt carries the brief plus the run log (see Each step for how the log is trimmed). In this order:
 1. **Who you are:** persona name, personality, goals, knowledge and non-knowledge (including that it doesn't know this product), patience and `give_up_after`, frustrations, what engages it. Drop provenance tags; skip `[M]` items rather than inventing them.
 2. **Voice:** the persona's voice section; speak and think in it.
 3. **Situation:** a reason for being here (from the flow's entry point) plus one incidental detail you invent per run (mood, time pressure, what you were doing). Details differ across runs.
@@ -30,7 +30,7 @@ Scores: Interest 1 = scroll past, 3 = fine, 5 = stop and read. Relevance 1 = not
 
 ## Each step
 
-One step = one foreground Agent call (`run_in_background: false`; never resume agents or use SendMessage). The reply may come back as a hand-back message rather than the tool result: match it to its run by the agent id the call returned. The prompt is: brief, then `So far:` the run log (each earlier screen as narrated, the persona's own reply to it, in order), then the new screen and its options. Parallel runs: one call per run in the same message.
+One step = one foreground Agent call (`run_in_background: false`; never resume agents or use SendMessage). The reply may come back as a hand-back message rather than the tool result: match it to its run by the agent id the call returned. The prompt is: brief, then `So far:` the run log: a running summary of steps older than the last 6 (at most 5 lines of facts: screens seen, actions taken, current E; no inference), then the last 6 steps in full (each screen as narrated, the persona's own reply to it, in order), then the new screen and its options. Parallel runs: one call per run in the same message.
 
 A call that fails or returns the wrong format: retry once with the same prompt. Never infer or write the persona's answer. If the retry fails, end the run as `incomplete` and say so in the report.
 
@@ -43,7 +43,7 @@ A call that fails or returns the wrong format: retry once with the same prompt. 
 
 ## Interview
 
-After the run, one fresh Agent call per question: brief, the full run log, the earlier questions with the persona's answers, then the next question. Same voice, no screen or feature named first, "I don't remember" allowed:
+After the run, one fresh Agent call per question: brief, the run log as trimmed above (running summary plus last 6 steps), the earlier questions with the persona's answers, then the next question. Same voice, no screen or feature named first, "I don't remember" allowed:
 1. Walk me through what you remember, in your own words.
 2. When did you first feel like stopping, even if you kept going? Why?
 3. Which part would you have skipped in real life?

@@ -21,7 +21,7 @@ Turn a saved web page or a `build-html` mockup into `pages/<slug>/index.html`: t
      - Worked example, the Stash page:
        - stats `section` → `section`; each label-and-value `div` → `part` `row`; `Total`, `Winning Pct:` → `text`; `1,250u` → `stat` `primary`; `850u`, `45`, `48%` → `stat`; `🔥5d` → `stat` `streak`
        - `article` → `card`; a new wrapper `div` around date, title and tagline → `part` `head`
-       - `Nov 26 2026` → `text` `date`; `Chiefs +3.5 @ Ravens` → `heading`; `Trust in Mahomes` → `text` `subtitle`; the rationale → `text`
+       - `<date, e.g. Mon DD YYYY>` → `text` `date`; `Chiefs +3.5 @ Ravens` → `heading`; `Trust in Mahomes` → `text` `subtitle`; the rationale → `text`
        - the `div` of figures → `part` `meta`; `Bet 10u`, `Bonus 6u` → `stat`; `Payout 30u` → `stat` `primary`
        - `◷ Pending` → `badge` `pending`; `✓ Won` → `badge` `positive`
    - One `data-sp` and one `data-sp-variant` per element. When a second role seems to fit, pick one; the validator reports `duplicate-attr` for a repeat.
