@@ -5,7 +5,7 @@ description: Use when choosing, proposing, justifying or reviewing the colours o
 
 # Color design
 
-Colour has two jobs, and this skill judges them separately: how it **looks and feels** (hierarchy, restraint, harmony, fit to the brand) and whether it is **accessible** (WCAG 2.2). Rules for both are in `color-rules.md`. Written and tested with Opus.
+Colour has two jobs, and this skill judges them separately: how it **looks and feels** (hierarchy, restraint, harmony, fit to the brand) and whether it is **accessible** (WCAG 2.2). Rules for both are in `color-rules.md`.
 
 ## Route by mode
 

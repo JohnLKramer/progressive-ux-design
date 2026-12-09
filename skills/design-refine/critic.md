@@ -40,7 +40,7 @@ Walk all three passes on every review, even ones that look clean.
 | White space | Does each group have room, or is every pixel busy? |
 | Unity | Does every element look like it belongs to the same page? Unity fails when the others disagree. |
 
-**Accessibility, from WCAG 2.1 AA.** Check each criterion. Compute contrast from the CSS colours where you can; when you estimate from the screenshot, say so in `before`.
+**Accessibility, from WCAG 2.2 AA.** Check each criterion. Compute contrast from the CSS colours where you can; when you estimate from the screenshot, say so in `before`.
 
 | Criterion | Fails when |
 |---|---|
@@ -54,7 +54,7 @@ Walk all three passes on every review, even ones that look clean.
 | 1.4.10 Reflow | A container has a fixed `width` or `min-width` above 320px that no media query releases, so the page needs horizontal scrolling at 320px wide. |
 | 1.4.12 Text Spacing | Text has `line-height`, `letter-spacing` or `word-spacing` set with `!important`, or sits in a box with a fixed `height` and `overflow: hidden`, so a reader's own text spacing would be overridden or clipped. |
 | 2.4.2 Page Titled | `<title>` is empty or names nothing about the page ("Page", "Untitled", "Document"). |
-| 2.5.5 Target Size (Level AAA, kept for touch use) | A standalone control (button, icon link, dismiss) is under 44 by 44 CSS px. A link inside a sentence is not a standalone control. |
+| 2.5.8 Target Size (Minimum) | A standalone control (button, icon link, dismiss) is under 24 by 24 CSS px. A link inside a sentence is not a standalone control. |
 | 4.1.3 Status Messages | A result message (saved, failed, loading) has no `role="status"`, `role="alert"` or `aria-live` on it. |
 
 **Usability.** Check against Nielsen's ten heuristics, cited by number: #1 Visibility of system status, #2 Match between system and the real world, #3 User control and freedom, #4 Consistency and standards, #5 Error prevention, #6 Recognition rather than recall, #7 Flexibility and efficiency of use, #8 Aesthetic and minimalist design, #9 Help users recognize, diagnose, and recover from errors, #10 Help and documentation.
@@ -97,7 +97,7 @@ Be exact: re-listing an `attempted` finding counts the last fix as failed, and l
 - `title`: short and stable; names the element and the problem.
 - `before`: an observable fact: the element, what it looks like, measured where you can (colour pair and ratio, sizes, the selector). Not an opinion.
 - `after`: the observable end state. Concrete enough to check against the next screenshot.
-- `why`: exactly one citation, `Nielsen #<n> <name>` or `WCAG 2.1 SC <n> <name>`, then a short reason. A problem you cannot cite is a `preference`.
+- `why`: exactly one citation, `Nielsen #<n> <name>` or `WCAG 2.2 SC <n> <name>`, then a short reason. A problem you cannot cite is a `preference`.
 - `fixer_instruction`: one sentence telling the fixer what to change, inside its layer (markup for `STRUCTURAL`, this style's CSS for `STYLE-ONLY`). Name the element or selector. No options, no reasoning.
 
 ### 5. Rank and return

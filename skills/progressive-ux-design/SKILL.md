@@ -42,7 +42,3 @@ Load ONLY the file for the chosen mode. Templates are the output shape; fill eve
 ## Locations
 
 Final docs: where the user says, else `ux/<kind>/<id>.md` (`kind` = `flows`, `personas`, `screens`, or `components`). Intermediate drafts only: `.superpowers/work/`.
-
-## Not covered yet
-
-Machine-checkable consistency validators (including screen and component validators; `screen-template.md` and `component-template.md` are checked by prose only): see `docs/status.md`.
